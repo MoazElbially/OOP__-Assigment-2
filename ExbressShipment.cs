@@ -43,5 +43,10 @@ namespace Assigment_OOP__02
         {
             ExstraFee = exstraFee;
         }
+        public override void PrintShipment()
+        {
+            base.PrintShipment();
+            Console.WriteLine($"Extra Fee: {ExstraFee} EGP");
+        }
     }
 }

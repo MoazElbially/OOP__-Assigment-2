@@ -63,15 +63,6 @@ namespace Assigment_OOP__02
         }
 
         public DeliveryAddress Destination { get; set; }
-
-        public virtual  decimal EstimatedCost
-        {
-            get
-            {
-                return DelivryFee + (Weight * 5);
-            }
-        }
-
         public Shipment(string trackingCode)
         {
             this.trackingCode = "";
@@ -114,7 +105,7 @@ namespace Assigment_OOP__02
             }
         }
         
-        public void PrintShipment()
+        public virtual void PrintShipment()
         {
             Console.WriteLine($"Tracking Code: {TrackingCode}");
             Console.WriteLine($"Description: {Description}");
@@ -123,5 +114,34 @@ namespace Assigment_OOP__02
             Console.WriteLine($"Destination: {Destination.GetFullAddress()}");
             Console.WriteLine($"Estimated Cost: {EstimatedCost} EGP");
         }
+        public virtual decimal EstimatedCost
+        {
+            get
+            {
+                return DelivryFee + (Weight * 5);
+            }
+        }
+
+        public void UpdateWeight(decimal newWeight)
+        {
+            if (newWeight  > 0)
+            {
+                Weight = newWeight;
+            }
+        }
+
+        public void UpdateWeight(decimal newWeight, decimal extraPackingWeight)
+        {
+            if (newWeight > 0&& extraPackingWeight >= 0)
+            {
+                Weight =newWeight + extraPackingWeight;
+            }
+        }
+
+        
+
+
+
+
     }   
 }

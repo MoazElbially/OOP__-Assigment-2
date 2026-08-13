@@ -8,6 +8,8 @@ namespace Assigment_OOP__02
     {
         private Shipment[] shipments;
         public string CenterName {  get; set; }
+        public Driver Driver { get; set; }
+
         public DeliveryCenter (string centerName)
         {
             CenterName = centerName;
@@ -73,6 +75,13 @@ namespace Assigment_OOP__02
         
         public void PrintAllShipments()
         {
+            foreach (Shipment shipment in shipments)
+            {
+                if (shipment!=null)
+                {
+                    shipment .PrintShipment ();
+                }
+            }
             Console.WriteLine($"Center Name: {CenterName}");
             for (int i = 0; i < shipments.Length; i++) 
             {

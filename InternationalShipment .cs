@@ -59,6 +59,17 @@ namespace Assigment_OOP__02
             DestinationCountry = destinationCountry;
             CustomsFee = customsFee;
         }
+        public override void PrintShipment()
+        {
+            base.PrintShipment();
+            Console.WriteLine($"Destination Country: {DestinationCountry}");
+            Console.WriteLine($"Customs Fee: {CustomsFee} EGP");
+        }
+        public virtual void GenerateCustomsReport()
+        {
+            Console.WriteLine($"Customs Report for {DestinationCountry}");
+
+        }
     }
 }
 

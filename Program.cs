@@ -213,14 +213,58 @@ namespace Assigment_OOP__02
 
             center.PrintAllShipments();
 
+            Driver driver = new Driver(1, "Ahmed Ali", "01012345678");
+            DeliveryCenter center1 = new DeliveryCenter("Cairo Center");
+            center1.Driver = driver;
+            DeliveryAddress address1 = new DeliveryAddress("Cairo", "Tahrir Street", 15);
 
+            StandardShipment standard = new StandardShipment("SH-101", "Laptop", 3, 100, address1);
+            DeliveryAddress address2 = new DeliveryAddress("Giza", "Pyramids Street", 20);
+            ExbressShipment express = new ExbressShipment("SH-102", "Phone",2,100, address2,20);
+            DeliveryAddress address3 = new DeliveryAddress("Alexandria", "Corniche Street", 10);
+            InternationalShipment international = new InternationalShipment("SH-103", "Monitor", 5, 200, address3, "Germany", 15);
+            center.AddShaipment(standard);
+            center.AddShaipment(express);
+            center.AddShaipment(international);
+            Console.WriteLine(" All Shipments");
+            center.PrintAllShipments();
+            Console.WriteLine();
+            Console.WriteLine(" Delivery Helper");
 
+            DeliverHelper.PrintShipmentDetails(standard);
+            DeliverHelper.PrintShipmentDetails(express);
+            DeliverHelper.PrintShipmentDetails(international);
+            Console.WriteLine();
+            Console.WriteLine("Update Weight");
+            standard.UpdateWeight(10);
+            Console.WriteLine($"Standard Weight: {standard.Weight} KG");
+            express.UpdateWeight(10, 2);
+            Console.WriteLine($"Express Weight: {express.Weight} KG");
+            Console.WriteLine();
+            Console.WriteLine(" Mixed Shipment Array ");
 
+            Shipment[] shipments =
+            {
+                standard,
+                express,
+                international
+            };
 
+            foreach (Shipment shipment in shipments)
+            {
+                shipment.PrintShipment();
 
-
-
-
+                Console.WriteLine();
+            }
+            Console.WriteLine();
+            Console.WriteLine("Sealed Method");
+            PriorityInternationalShipment priority = new PriorityInternationalShipment("SH-104", "TV",8,300,
+                    new DeliveryAddress("Cairo","Nasr City",2 ),"France", 30 );
+            priority.GenerateCustomsReport();
+            Console.WriteLine();
+            Console.WriteLine("CompletedShipment is a sealed class.");
+            Console.WriteLine("PriorityInternationalShipment uses a sealed override.");
+            Console.ReadKey();
             #endregion
 
         }

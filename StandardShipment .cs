@@ -15,5 +15,9 @@ namespace Assigment_OOP__02
         : base(trackingCode, description, weight, deliveryFee, destination)
         {
         }
+        public override void PrintShipment()
+        {
+            base.PrintShipment();
+        }
     }
 }
