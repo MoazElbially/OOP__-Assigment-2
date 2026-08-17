@@ -4,9 +4,17 @@ using System.Text;
 
 namespace Assigment_OOP__02
 {
-    internal class ExbressShipment: Shipment
+    internal class ExbressShipment: Shipment , ITrackable, IInsurable
     {
+        public decimal CalculateInsurance()
+        {
+            return EstimatedCost * 0.08m;
+        }
         private decimal exstraFee;
+        public string GetTrackingStatus()
+        {
+            return $"Shipment {TrackingCode} is Out for Delivery.";
+        }
 
         public decimal ExstraFee
         {
@@ -45,7 +53,12 @@ namespace Assigment_OOP__02
         }
         public override void PrintShipment()
         {
-            base.PrintShipment();
+            Console.WriteLine($"Tracking Code: {TrackingCode}");
+            Console.WriteLine($"Description: {Description}");
+            Console.WriteLine($"Weight: {Weight}");
+            Console.WriteLine($"Delivery Fee: {DelivryFee}");
+            Console.WriteLine($"Destination: {Destination.GetFullAddress()}");
+            Console.WriteLine($"Estimated Cost: {EstimatedCost}"); 
             Console.WriteLine($"Extra Fee: {ExstraFee} EGP");
         }
     }

@@ -4,7 +4,7 @@ using System.Text;
 
 namespace Assigment_OOP__02
 {
-    public  class   Shipment 
+    public abstract  class   Shipment 
     {
         private string trackingCode;
         private string description;
@@ -104,23 +104,11 @@ namespace Assigment_OOP__02
                 DelivryFee = newFee;
             }
         }
+
+        public abstract  void PrintShipment();
         
-        public virtual void PrintShipment()
-        {
-            Console.WriteLine($"Tracking Code: {TrackingCode}");
-            Console.WriteLine($"Description: {Description}");
-            Console.WriteLine($"Weight: {Weight} KG");
-            Console.WriteLine($"Delivery Fee: {DelivryFee} EGP");
-            Console.WriteLine($"Destination: {Destination.GetFullAddress()}");
-            Console.WriteLine($"Estimated Cost: {EstimatedCost} EGP");
-        }
-        public virtual decimal EstimatedCost
-        {
-            get
-            {
-                return DelivryFee + (Weight * 5);
-            }
-        }
+        public abstract decimal EstimatedCost { get; }
+        
 
         public void UpdateWeight(decimal newWeight)
         {

@@ -265,8 +265,60 @@ namespace Assigment_OOP__02
             Console.WriteLine("CompletedShipment is a sealed class.");
             Console.WriteLine("PriorityInternationalShipment uses a sealed override.");
             Console.ReadKey();
+            center .PrintTrackingStatuses ();
+            DeliveryReport.PrintInsurance(standard);
+            DeliveryReport.PrintInsurance(express);
+            DeliveryReport.PrintInsurance(international);
+            ITrackable[] trackableShipments =
+            {
+                standard ,express , international
+            }; 
+            foreach (ITrackable shipment in trackableShipments)
+            {
+                Console.WriteLine(shipment.GetTrackingStatus());
+            }
+            IInsurable[] insurableShipments =
+            {
+                standard,
+                express,
+                international
+            };
+
+            foreach (IInsurable shipment in insurableShipments)
+            {
+                Console.WriteLine($"Insurance Cost: {shipment.CalculateInsurance()}");
+            }
+
             #endregion
 
+
+            #region  Assignment_03_OOPQ1
+            //Overloading: Same method name, different parameters.
+            //Overriding: Child class provides a new implementation of a parent virtual method.
+            //Static Binding: Method call is resolved at compile time.
+            //Dynamic Binding: Method call is resolved at runtime based on the actual object type.
+            #endregion
+
+            #region Assignment_03_OOPQ2
+            //A)A sealed class prevents other classes from inheriting from it.
+            //B)A sealed class prevents inheritance, while a sealed method prevents further overriding of that method.
+            //D)No, it's not possible.
+            //Because the purpose of sealed a method is to prevent any subsequent child class from modifying the implementation again.
+            #endregion
+
+            #region Assignment_04_OOPQ1
+            // A: Abstraction is the process of hiding implementation details and showing only the essential features of an object.
+            // B: Abstraction is one of the four pillars of OOP because it reduces complexity,
+            // hides unnecessary implementation details, and defines a clear interface for how objects should be used.
+            #endregion 
+
+            #region Assignment_04_OOPQ2
+            // A:An abstract class can contain fields, properties, constructors, and implemented or abstract methods.
+            // An interface mainly defines a contract that a class must implement.
+            // B: We choose an interface when we want to define a common behavior or
+            // capability that can be implemented by different classes, even if they are not closely related.
+            // C: No, a class cannot inherit from multiple abstract classes. However, a class can implement multiple interfaces.
+            #endregion
         }
     }
 }

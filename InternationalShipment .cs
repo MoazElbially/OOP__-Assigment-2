@@ -4,8 +4,16 @@ using System.Text;
 
 namespace Assigment_OOP__02
 {
-    public  class InternationalShipment:Shipment 
+    public  class InternationalShipment:Shipment , ITrackable, IInsurable
     {
+        public decimal CalculateInsurance()
+        {
+            return EstimatedCost * 0.12m;
+        }
+        public string GetTrackingStatus()
+        {
+            return $"Shipment {TrackingCode} has been Delivered.";
+        }
         private string destinationCountry;
         private decimal customsFee;
         
@@ -61,7 +69,12 @@ namespace Assigment_OOP__02
         }
         public override void PrintShipment()
         {
-            base.PrintShipment();
+            Console.WriteLine($"Tracking Code: {TrackingCode}");
+            Console.WriteLine($"Description: {Description}");
+            Console.WriteLine($"Weight: {Weight}");
+            Console.WriteLine($"Delivery Fee: {DelivryFee}");
+            Console.WriteLine($"Destination: {Destination.GetFullAddress()}");
+            Console.WriteLine($"Estimated Cost: {EstimatedCost}");
             Console.WriteLine($"Destination Country: {DestinationCountry}");
             Console.WriteLine($"Customs Fee: {CustomsFee} EGP");
         }

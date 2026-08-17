@@ -6,6 +6,7 @@ namespace Assigment_OOP__02
 {
     public  class DeliveryCenter
     {
+       
         private Shipment[] shipments;
         public string CenterName {  get; set; }
         public Driver Driver { get; set; }
@@ -89,6 +90,17 @@ namespace Assigment_OOP__02
                 {
                     shipments[i].PrintShipment ();
                     Console.WriteLine();
+                }
+            }
+
+        }
+        public void PrintTrackingStatuses()
+        {
+            foreach (Shipment shipment in shipments)
+            {
+                if (shipment != null && shipment is ITrackable trackable)
+                {
+                    Console.WriteLine(trackable.GetTrackingStatus());
                 }
             }
         }
