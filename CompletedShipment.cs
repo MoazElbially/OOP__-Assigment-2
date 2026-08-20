@@ -20,5 +20,12 @@ namespace Assigment_OOP__02
             destination)
         {
         }
+
+        public override decimal EstimatedCost => throw new NotImplementedException();
+
+        public override void PrintShipment()
+        {
+            throw new NotImplementedException();
+        }
     }
 }

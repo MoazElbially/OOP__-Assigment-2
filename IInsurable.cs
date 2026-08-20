@@ -4,7 +4,7 @@ using System.Text;
 
 namespace Assigment_OOP__02
 {
-    internal interface IInsurable
+    public  interface IInsurable
     {
         decimal CalculateInsurance();
 

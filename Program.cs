@@ -1,5 +1,7 @@
 ﻿using System.Diagnostics.Metrics;
+using System.Drawing;
 using System.Numerics;
+using System.Reflection.Metadata;
 using System.Runtime.Intrinsics.X86;
 namespace Assigment_OOP__02
 {
@@ -288,6 +290,81 @@ namespace Assigment_OOP__02
             {
                 Console.WriteLine($"Insurance Cost: {shipment.CalculateInsurance()}");
             }
+            DeliveryUtilities.PrintSeparator();
+            DeliveryUtilities.PrintSystemTitle();
+            DeliveryUtilities.PrintSeparator();
+            Shipment shipment1 = new StandardShipment(
+           "SH001",
+           "Laptop",
+           3,
+           100,
+           new DeliveryAddress("Cairo", "Nasr City", 10));
+            Shipment shipment2 = shipment1;
+
+            Console.WriteLine("Reference Assignment:");
+            Console.WriteLine(shipment1 == shipment2);
+            Console.WriteLine("\nReference Assignment Test:");
+
+            shipment2.Description = "Updated Laptop";
+
+            Console.WriteLine($"shipment1 Description: {shipment1.Description}");
+            Console.WriteLine($"shipment2 Description: {shipment2.Description}");
+            Shipment shallowCopy = shipment1.shallowCopy();
+
+            Console.WriteLine("\nShallow Copy:");
+            Console.WriteLine(shallowCopy == shipment1);
+            Console.WriteLine("\nShallow Copy Address Test:");
+
+            Console.WriteLine(shallowCopy.Destination.Equals(shipment1.Destination)); 
+            Shipment deepCopy = shipment1.DeepCopy();
+
+            Console.WriteLine("\nDeep Copy:");
+            Console.WriteLine(deepCopy == shipment1);
+            deepCopy.Destination = new DeliveryAddress("Giza", "Dokki", 20);
+
+            Console.WriteLine("\nDeep Copy Address Test:");
+
+            Console.WriteLine($"Original City: {shipment1.Destination.City}");
+
+          
+
+            Console.WriteLine($"Deep Copy City: {deepCopy.Destination.City}");
+
+
+            Console.WriteLine("\nStatic Counter:");
+
+            Console.WriteLine($"Total Shipments Created : {Shipment.TotalShipmentsCreated}");
+
+            Console.WriteLine("\nStatic Constructor was executed automatically.");
+
+            Console.WriteLine($"Total Shipments Created : {Shipment.GetTotalShipmentsCreated()}");
+
+            Console.WriteLine("\nTracking:");
+
+            Console.WriteLine($"Current Status: {shipment1.GetTrackingStatus()}");
+
+            
+
+            shipment1.UpdateTrackingStatus("Out For Delivery");
+
+            Console.WriteLine("\nExtension Methods:");
+
+            Console.WriteLine(shipment1.GetSummary());
+
+
+
+            Console.WriteLine($"Is Delivered: {shipment1.IsDelivered()}");
+
+            shipment1.UpdateTrackingStatus("Delivered");
+
+            Console.WriteLine(shipment1.GetSummary());
+
+
+
+            Console.WriteLine($"Is Delivered: {shipment1.IsDelivered()}");
+
+            DeliveryUtilities.PrintSeparator();
+
 
             #endregion
 
@@ -310,7 +387,7 @@ namespace Assigment_OOP__02
             // A: Abstraction is the process of hiding implementation details and showing only the essential features of an object.
             // B: Abstraction is one of the four pillars of OOP because it reduces complexity,
             // hides unnecessary implementation details, and defines a clear interface for how objects should be used.
-            #endregion 
+            #endregion
 
             #region Assignment_04_OOPQ2
             // A:An abstract class can contain fields, properties, constructors, and implemented or abstract methods.
@@ -318,6 +395,56 @@ namespace Assigment_OOP__02
             // B: We choose an interface when we want to define a common behavior or
             // capability that can be implemented by different classes, even if they are not closely related.
             // C: No, a class cannot inherit from multiple abstract classes. However, a class can implement multiple interfaces.
+            #endregion
+
+            #region Assignment_05_OOPQ1
+            //a) Assigning one object variable to another copies the reference, so both variables refer to the same object.
+            //b) No.Assigning one object variable to another does not create a new object.It only copies the reference.
+            //c) Copying a reference means two variables point to the same object, while copying an object creates a new
+            //object.A shallow copy creates a new object but may share referenced objects, while a deep copy creates
+            //independent copies of referenced objects
+            #endregion
+
+            #region Assignment_05_OOPQ2
+            //a) A Shallow Copy creates a new object but copies references of reference - type members.
+
+            //b) A Deep Copy creates a new object and independent copies of its reference-type members.
+
+            //c) In a Shallow Copy, reference-type members point to the same objects as the original.
+
+            //d) In a Deep Copy, reference-type members are copied into new independent objects.
+
+            //e) Deep Copy is safer when modifying a copied object should not affect the original object.
+            #endregion
+
+            #region Assignment_05_OOPQ3
+            //a) A static field belongs to the class and is shared by all objects, while an instance field belongs to each individual object.
+
+            //b) A static method belongs to the class and can be called without an object. It cannot directly access instance members.
+
+            //c) A static constructor initializes static members.It is executed automatically once when the class is first used.
+
+            //d) A static class contains static members and cannot be instantiated.
+            #endregion
+
+            #region Assignment_05_OOPQ4
+            //a) An Extension Method allows us to add new methods to an existing class without modifying the original class.
+
+            //b) The this keyword must be used in the first parameter.
+
+            //c) An Extension Method must be declared inside a static class.
+
+            //d) No.An Extension Method cannot directly access private members of the class it extends.
+            #endregion
+
+            #region Assignment_05_OOPQ5
+            //a) A Partial Class allows one class to be divided into multiple files while still being treated as one class.
+
+            //b) Developers split classes into multiple files to improve code organization, readability, and maintainability.
+
+            //c) A Partial Method is a method declared in one part of a partial class and implemented in another part.
+
+            //d) If a traditional partial void method has no implementation, its call has no effect and the compiler removes it.
             #endregion
         }
     }

@@ -4,7 +4,7 @@ using System.Text;
 
 namespace Assigment_OOP__02
 {
-    internal interface ITrackable
+    public  interface ITrackable
     {
         string GetTrackingStatus();
     }

@@ -4,12 +4,72 @@ using System.Text;
 
 namespace Assigment_OOP__02
 {
-    public abstract  class   Shipment 
+    public abstract class Shipment 
     {
-        private string trackingCode;
+        public abstract partial class Shipments
+        {
+            public static int TotalShipmentsCreated = 0;
+            static Shipments()
+            {
+                TotalShipmentsCreated = 0;
+                Console.WriteLine("Shipment System Initialized");
+            }
+            
+            public static int GetTotalShipmentsCreated()
+            {
+                return TotalShipmentsCreated;
+            }
+            public string TrackingCode { get; set; }
+            public string Description { get; set; }
+            public double Weight { get; set; }
+            public decimal DeliveryFee { get; set; }
+            public DeliveryAddress Destination { get; set; }
+
+            public Shipments(
+                string trackingCode,
+                string description,
+                double weight,
+                decimal deliveryFee,
+                DeliveryAddress destination)
+            {
+                TrackingCode = trackingCode;
+                Description = description;
+                Weight = weight;
+                DeliveryFee = deliveryFee;
+                Destination = destination;
+
+                TotalShipmentsCreated++;
+            }
+
+        }
+        public Shipment CopyShipment()
+        {
+            return new StandardShipment(TrackingCode, Description, Weight, DelivryFee, Destination);
+        }
+        public Shipment shallowCopy()
+        {
+            return (Shipment)this.MemberwiseClone();
+        }
+        public Shipment DeepCopy()
+        {
+            return new StandardShipment(
+                TrackingCode,
+                Description,
+                Weight,
+                DelivryFee,
+                new DeliveryAddress(
+                    Destination.City,
+                    Destination.Street,
+                    Destination.BuildingNumber
+                )
+            );
+        }
+
+
+        private string trackingCode; 
         private string description;
         private decimal weight;
-        private decimal delivryFee;
+        private decimal deliveryFee;
 
         public string TrackingCode
         {
@@ -53,12 +113,12 @@ namespace Assigment_OOP__02
         {
             get
             {
-                return delivryFee;
+                return deliveryFee;
             }
             private set
             {
                 if (value > 0)
-                    delivryFee = value;
+                    deliveryFee = value;
             }
         }
 
@@ -68,12 +128,12 @@ namespace Assigment_OOP__02
             this.trackingCode = "";
             description = "";
             weight = 1;
-            delivryFee = 50;
+            deliveryFee = 50;
 
             TrackingCode = trackingCode;
             Description = "Unknown";
             weight = 1;
-            delivryFee = 50;
+            deliveryFee = 50;
 
             Destination = new DeliveryAddress("Unknown", "Unknown", 0);
         }
@@ -88,7 +148,7 @@ namespace Assigment_OOP__02
             this.trackingCode = "";
             this.description = "";
             this .weight = 1;
-            this.delivryFee = 50;
+            this.deliveryFee = 50;
 
             TrackingCode = trackingCode;
             Description = description;
@@ -108,7 +168,8 @@ namespace Assigment_OOP__02
         public abstract  void PrintShipment();
         
         public abstract decimal EstimatedCost { get; }
-        
+        public string TrackingStatus { get; internal set; }
+        public static object TotalShipmentsCreated { get; internal set; }
 
         public void UpdateWeight(decimal newWeight)
         {
@@ -126,10 +187,19 @@ namespace Assigment_OOP__02
             }
         }
 
-        
+        internal static object GetTotalShipmentsCreated()
+        {
+            throw new NotImplementedException();
+        }
 
+        internal object GetTrackingStatus()
+        {
+            throw new NotImplementedException();
+        }
 
-
-
+        internal void UpdateTrackingStatus(string v)
+        {
+            throw new NotImplementedException();
+        }
     }   
 }
